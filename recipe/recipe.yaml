@@ -1,6 +1,5 @@
 context:
-  version: "0.5.0"
-  python_min: "3.9"
+  version: "0.6.0"
 
 package:
   name: python-cvmfsutils
@@ -8,9 +7,7 @@ package:
 
 source:
   url: https://github.com/cvmfs-contrib/python-cvmfsutils/archive/v${{ version }}.tar.gz
-  sha256: dece682debfdbb4e5eb0a0c7a22b28dcc97fc0846bc0c8c7715ed7d17f979a5e
-  patches:
-    - 40.patch
+  sha256: 10a0b9027645d26aa864d9a2ee5b65e49678e6c27c697cb376f4cab5faa50223
 
 build:
   noarch: python
@@ -21,7 +18,7 @@ build:
       - catdirusage = cvmfs.scripts.catdirusage:main
       - cvmfs_search = cvmfs.scripts.cvmfs_search:main
   script:
-    - env SETUPTOOLS_SCM_PRETEND_VERSION_FOR_PYTHON_CVMFSUTILS=${{ version }} python -m pip install . -vv --no-deps --no-build-isolation
+    - env SETUPTOOLS_SCM_PRETEND_VERSION_FOR_CVMFSUTILS=${{ version }} python -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   host:
@@ -33,14 +30,16 @@ requirements:
     - python >=${{ python_min }}
     - python-dateutil >=1.4.1
     - requests >=1.1.0
-    - m2crypto >=0.20.0
+    - cryptography >=2.8
 
 tests:
   - python:
       imports:
         - cvmfs
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - script:
       - big_catalogs --help
       - catdirusage --help
